@@ -1,0 +1,37 @@
+import pandas as pd
+import numpy as np
+
+df = pd.read_excel('Overall_Total_Sales (1).xlsx')
+print("=" * 80)
+print("DATA STRUCTURE ANALYSIS")
+print("=" * 80)
+print("\nFirst 10 rows:")
+print(df.head(10))
+print("\n" + "=" * 80)
+print("BASIC INFO")
+print("=" * 80)
+print(f"\nShape: {df.shape}")
+print(f"\nColumns: {df.columns.tolist()}")
+print(f"\nData types:\n{df.dtypes}")
+print("\n" + "=" * 80)
+print("SUMMARY STATISTICS")
+print("=" * 80)
+print(f"\nYear range: {df['Calendar[Year]'].min()} - {df['Calendar[Year]'].max()}")
+print(f"Unique Countries: {df['Country'].nunique()} → {sorted(df['Country'].unique())}")
+print(f"Unique SKUs: {df['SKU'].nunique()} → {sorted(df['SKU'].unique())}")
+print(f"Unique Brands: {df['Brand'].nunique()} → {sorted(df['Brand'].unique())}")
+print(f"Unique Nuclei: {df['Nuclei'].nunique()} → {sorted(df['Nuclei'].unique())}")
+print(f"\nTotal Records: {len(df)}")
+print(f"Missing values:\n{df.isnull().sum()}")
+print(f"\nNet Qty Stats:")
+print(df['Net Qty'].describe())
+print("\n" + "=" * 80)
+print("COVID PERIOD ANALYSIS (2020-2021)")
+print("=" * 80)
+covid_data = df[(df['Calendar[Year]'].isin([2020, 2021]))]
+print(f"COVID period records: {len(covid_data)}")
+print(f"COVID period sales average: {covid_data['Net Qty'].mean():.2f}")
+pre_covid = df[(df['Calendar[Year]'].isin([2017, 2018, 2019]))]
+post_covid = df[(df['Calendar[Year]'].isin([2022, 2023, 2024, 2025]))]
+print(f"Pre-COVID (2017-2019) average: {pre_covid['Net Qty'].mean():.2f}")
+print(f"Post-COVID (2022-2025) average: {post_covid['Net Qty'].mean():.2f}")
